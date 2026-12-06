@@ -1,374 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stan the Hamster Plushie 🐹</title>
-
-  <!-- =========================================================
-       CSS SECTION: Controls colors, fonts, layout, and animations
-       ========================================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STAN D HAM</title>
+  <!-- Google Fonts to match the clean sans-serif and decorative serif title -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
   <style>
-    :root {
-      --bg-color: #fff8f0;
-      --card-bg: #ffffff;
-      --primary: #ff9e7d;
-      --primary-dark: #e87a56;
-      --secondary: #ffe3c8;
-      --text-main: #4a3b32;
-      --text-muted: #7d685c;
-    }
-
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding-bottom: 4rem;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Uses your uploaded background image positioned on the right */
+      background-image: url('background.png');
+      background-repeat: no-repeat;
+      background-position: right bottom;
+      background-size: contain;
     }
 
-    /* Navigation Bar */
+    /* Top Right Navigation */
     header {
-      background-color: var(--card-bg);
-      box-shadow: 0 4px 15px rgba(74, 59, 50, 0.06);
-      padding: 1rem 1.5rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-container {
-      max-width: 850px;
-      margin: 0 auto;
+      width: 100%;
+      padding: 40px 60px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      justify-content: flex-end;
     }
 
     nav {
       display: flex;
-      gap: 0.5rem;
+      gap: 36px;
     }
 
-    .tab-btn {
-      background: transparent;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.75rem;
+      font-weight: 300;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #ffffff;
+      transition: opacity 0.2s ease;
     }
 
-    .tab-btn:hover {
-      background-color: var(--secondary);
-      color: var(--text-main);
+    nav a:hover {
+      opacity: 0.75;
     }
 
-    .tab-btn.active {
-      background-color: var(--primary);
-      color: white;
-    }
-
-    /* Main Content Container */
+    /* Left Side Hero Text */
     main {
-      max-width: 850px;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      min-height: calc(100vh - 140px);
+      padding: 0 60px;
     }
 
-    /* Tab Sections (Hidden unless they have the 'active' class) */
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.35s ease;
+    .hero-text {
+      max-width: 55%;
+      margin-top: -40px;
     }
 
-    .tab-content.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Card Styling */
-    .card {
-      background: var(--card-bg);
-      border-radius: 24px;
-      padding: 2.5rem;
-      box-shadow: 0 10px 25px rgba(74, 59, 50, 0.07);
-      text-align: center;
-    }
-
-    .hero-emoji {
-      font-size: 6rem;
-      display: inline-block;
-      margin-bottom: 1rem;
-      transition: transform 0.2s ease;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .hero-emoji:hover {
-      transform: scale(1.12) rotate(-5deg);
+    .subtitle-top {
+      font-size: 2.1rem;
+      font-weight: 300;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
     }
 
     h1 {
-      font-size: 2.2rem;
-      margin-bottom: 0.5rem;
-      color: var(--text-main);
-    }
-
-    h2 {
-      font-size: 1.7rem;
-      margin-bottom: 1rem;
-      color: var(--primary-dark);
-    }
-
-    p.subtitle {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 550px;
-      margin: 0 auto 1.5rem auto;
-    }
-
-    /* Interactive Pat Button */
-    .pat-btn {
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      padding: 0.85rem 1.75rem;
-      font-size: 1.1rem;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 4.2rem;
       font-weight: 700;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 6px 15px rgba(255, 158, 125, 0.4);
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      letter-spacing: 4px;
+      margin-bottom: 28px;
+      line-height: 1.1;
     }
 
-    .pat-btn:hover {
-      background-color: var(--primary-dark);
-      transform: translateY(-2px);
+    .subtitle-bottom {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 0.5px;
     }
 
-    .pat-btn:active {
-      transform: scale(0.96);
-    }
+    /* Mobile & Tablet Responsive Adjustments */
+    @media (max-width: 900px) {
+      header {
+        padding: 25px 20px;
+        justify-content: center;
+      }
 
-    .pat-counter {
-      margin-top: 1rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
+      nav {
+        gap: 20px;
+      }
 
-    /* About Me Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
-      text-align: left;
-    }
+      nav a {
+        font-size: 1.2rem;
+      }
 
-    .stat-box {
-      background-color: var(--bg-color);
-      padding: 1.25rem;
-      border-radius: 16px;
-      border: 2px solid var(--secondary);
-    }
+      main {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 30px 20px;
+        text-align: center;
+      }
 
-    .stat-label {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
+      .hero-text {
+        max-width: 100%;
+        margin-top: 0;
+      }
 
-    .stat-value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 0.25rem;
-    }
+      .subtitle-top {
+        font-size: 1.4rem;
+      }
 
-    /* Photo Gallery Grid */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.5rem;
-    }
+      h1 {
+        font-size: 2.5rem;
+      }
 
-    .photo-card {
-      background: var(--bg-color);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 2px solid var(--secondary);
-      transition: transform 0.2s ease;
-    }
+      .subtitle-bottom {
+        font-size: 1.3rem;
+      }
 
-    .photo-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .photo-placeholder {
-      height: 190px;
-      background: linear-gradient(135deg, #ffe3c8, #ffd1ba);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.5rem;
-    }
-
-    .photo-placeholder span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.5rem;
-      font-weight: 600;
-    }
-
-    .photo-caption {
-      padding: 1rem;
-      font-weight: 600;
-      font-size: 0.95rem;
+      body {
+        background-position: bottom center;
+        background-size: 100% auto;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- =========================================================
-       HTML SECTION: The visible structure and text of your site
-       ========================================================= -->
   <header>
-    <div class="nav-container">
-      <div class="logo">🐹 Stan's Corner</div>
-      <nav>
-        <!-- Clicking each button triggers the switchTab() JavaScript function -->
-        <button class="tab-btn active" onclick="switchTab('home', this)">Home</button>
-        <button class="tab-btn" onclick="switchTab('about', this)">About Me</button>
-        <button class="tab-btn" onclick="switchTab('gallery', this)">Gallery</button>
-      </nav>
-    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="hamantics.html">Hamantics</a>
+    </nav>
   </header>
 
   <main>
-    <!-- TAB 1: HOME -->
-    <section id="home" class="tab-content active">
-      <div class="card">
-        <div class="hero-emoji" onclick="givePat()" title="Click to pat!">🐹</div>
-        <h1>Hi! I'm Stan the Hamster Plushie</h1>
-        <p class="subtitle">
-          Welcome to my official corner of the internet. I am 100% squish, zero thoughts, and professionally certified in desk supervision.
-        </p>
-        <button class="pat-btn" onclick="givePat()">Give Head Pat 🤍</button>
-        <p class="pat-counter">Total head pats received: <span id="pat-count">0</span></p>
-      </div>
-    </section>
-
-    <!-- TAB 2: ABOUT ME -->
-    <section id="about" class="tab-content">
-      <div class="card">
-        <h2>About Me</h2>
-        <p class="subtitle">
-          Born in a plushie factory and adopted into a loving home, I spend my days guarding keyboards, napping on pillows, and looking adorable.
-        </p>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-label">Favorite Snack</div>
-            <div class="stat-value">🌻 Imaginary Sunflower Seeds</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Special Talent</div>
-            <div class="stat-value">💤 Sleeping 23 Hours a Day</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Softness Level</div>
-            <div class="stat-value">☁️ Maximum Marshmallow</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Current Job</div>
-            <div class="stat-value">💻 Emotional Support Hamster</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: GALLERY -->
-    <section id="gallery" class="tab-content">
-      <div class="card">
-        <h2>Cute Photo Gallery</h2>
-        <p class="subtitle">My best angles and daily adventures!</p>
-
-        <div class="gallery-grid">
-          <div class="photo-card">
-            <div class="photo-placeholder">
-              🐹✨
-              <span>(Replace with photo 1)</span>
-            </div>
-            <div class="photo-caption">Ready for a big adventure!</div>
-          </div>
-
-          <div class="photo-card">
-            <div class="photo-placeholder">
-              🛌💤
-              <span>(Replace with photo 2)</span>
-            </div>
-            <div class="photo-caption">Cozy blanket burrito mode</div>
-          </div>
-
-          <div class="photo-card">
-            <div class="photo-placeholder">
-              💻🌻
-              <span>(Replace with photo 3)</span>
-            </div>
-            <div class="photo-caption">Helping write website code</div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="hero-text">
+      <p class="subtitle-top">You’re in the presence of...</p>
+      <h1>STAN D HAM</h1>
+      <p class="subtitle-bottom">The only Ham to ever Stan</p>
+    </div>
   </main>
 
-  <!-- =========================================================
-       JAVASCRIPT SECTION: Makes the tabs and pat button interactive
-       ========================================================= -->
-  <script>
-    // 1. Function to switch between Home, About Me, and Gallery tabs
-    function switchTab(tabId, clickedButton) {
-      // Hide all tab sections
-      const allTabs = document.querySelectorAll('.tab-content');
-      allTabs.forEach(tab => tab.classList.remove('active'));
-
-      // Remove 'active' highlight from all nav buttons
-      const allButtons = document.querySelectorAll('.tab-btn');
-      allButtons.forEach(btn => btn.classList.remove('active'));
-
-      // Show the selected tab and highlight the clicked button
-      document.getElementById(tabId).classList.add('active');
-      clickedButton.classList.add('active');
-    }
-
-    // 2. Function to count head pats when the button or hamster is clicked
-    let pats = 0;
-    function givePat() {
+</body>
+</html>
