@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>STAN D HAM</title>
-  <!-- Google Fonts to match the clean sans-serif and decorative serif title -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -21,15 +20,16 @@
       color: #ffffff;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       overflow-x: hidden;
-      /* Uses your uploaded background image positioned on the right */
       background-image: url('background.png');
       background-repeat: no-repeat;
       background-position: right bottom;
       background-size: contain;
     }
 
-    /* Top Right Navigation */
     header {
       width: 100%;
       padding: 40px 60px;
@@ -56,11 +56,10 @@
       opacity: 0.75;
     }
 
-    /* Left Side Hero Text */
     main {
+      flex: 1;
       display: flex;
       align-items: center;
-      min-height: calc(100vh - 140px);
       padding: 0 60px;
     }
 
@@ -91,25 +90,31 @@
       letter-spacing: 0.5px;
     }
 
-    /* Mobile & Tablet Responsive Adjustments */
+    /* Mobile & Tablet Fixes */
     @media (max-width: 900px) {
+      body {
+        background-position: bottom center;
+        background-size: 100% auto;
+      }
+
       header {
-        padding: 25px 20px;
+        padding: 22px 16px;
         justify-content: center;
       }
 
       nav {
-        gap: 20px;
+        gap: 22px;
       }
 
       nav a {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
+        padding-bottom: 4px;
       }
 
       main {
-        flex-direction: column;
-        justify-content: flex-start;
-        padding: 30px 20px;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 24px 20px 55vh;
         text-align: center;
       }
 
@@ -119,20 +124,18 @@
       }
 
       .subtitle-top {
-        font-size: 1.4rem;
+        font-size: 1.25rem;
+        margin-bottom: 14px;
       }
 
       h1 {
-        font-size: 2.5rem;
+        font-size: clamp(2.1rem, 9vw, 3.2rem);
+        letter-spacing: 2px;
+        margin-bottom: 16px;
       }
 
       .subtitle-bottom {
-        font-size: 1.3rem;
-      }
-
-      body {
-        background-position: bottom center;
-        background-size: 100% auto;
+        font-size: 1.2rem;
       }
     }
   </style>
