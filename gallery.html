@@ -131,6 +131,10 @@
       z-index: 1001;
     }
 
+    .close-btn:hover {
+      opacity: 0.7;
+    }
+
     /* Mobile & Tablet Fixes */
     @media (max-width: 850px) {
       header {
@@ -187,7 +191,7 @@
   <main>
     <h1>GALLERY</h1>
 
-        <div class="gallery-grid" id="gallery-grid"></div>
+    <div class="gallery-grid" id="gallery-grid"></div>
   </main>
 
   <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
@@ -208,32 +212,6 @@
         </div>
       `;
     }
-
-    function openLightbox(imageSrc) {
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightbox-img');
-      lightboxImg.src = imageSrc;
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function forceClose() {
-      document.getElementById('lightbox').classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    function closeLightbox(event) {
-      if (event.target.id === 'lightbox') {
-        forceClose();
-      }
-    }
-
-    document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape') {
-        forceClose();
-      }
-    });
-  </script>
 
     function openLightbox(imageSrc) {
       const lightbox = document.getElementById('lightbox');
