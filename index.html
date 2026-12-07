@@ -52,7 +52,7 @@
       opacity: 0.75;
     }
 
-    /* 3-Column Hero Layout */
+    /* 3-Column Hero Layout (Desktop) */
     main {
       flex: 1;
       display: grid;
@@ -260,17 +260,21 @@
       }
 
       main {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 20px 20px 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 26px;
+        padding: 18px 20px 50px;
       }
 
-      .right-column {
+      /* Allows tagline and login-box to be ordered independently on mobile */
+      .left-column {
+        display: contents;
+      }
+
+      .tagline {
         order: 1;
-      }
-
-      h1 {
-        font-size: 2.5rem;
+        font-size: 1.7rem;
       }
 
       .phone-wrapper {
@@ -282,19 +286,18 @@
         height: 550px;
       }
 
-      .left-column {
+      .right-column {
         order: 3;
-        padding-top: 0;
-        gap: 30px;
-        max-height: none;
       }
 
-      .tagline {
-        font-size: 1.7rem;
+      h1 {
+        font-size: 2.5rem;
       }
 
       .login-box {
-        width: 230px;
+        order: 4;
+        width: 240px;
+        margin-top: 10px;
       }
     }
   </style>
@@ -337,7 +340,6 @@
           
           <!-- Mute / Unmute Speaker Icon Overlay -->
           <button id="sound-toggle" class="sound-icon-btn" onclick="toggleSound()" aria-label="Toggle Sound">
-            <!-- Default: Speaker with slash (Muted) -->
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <line x1="23" y1="9" x2="17" y2="15"></line>
