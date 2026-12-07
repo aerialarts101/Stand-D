@@ -187,20 +187,7 @@
   <main>
     <h1>GALLERY</h1>
 
-    <div class="gallery-grid">
-      <div class="gallery-item" onclick="openLightbox('stan1.jpg')">
-        <img src="stan1.jpg" alt="Stan outdoors against blue sky">
-      </div>
-      <div class="gallery-item" onclick="openLightbox('stan2.jpg')">
-        <img src="stan2.jpg" alt="Stan riding in the car">
-      </div>
-      <div class="gallery-item" onclick="openLightbox('stan3.jpg')">
-        <img src="stan3.jpg" alt="Stan hanging out with bottles">
-      </div>
-      <div class="gallery-item" onclick="openLightbox('stan4.jpg')">
-        <img src="stan4.jpg" alt="Stan eating a chip with Modelo">
-      </div>
-    </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
   </main>
 
   <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
@@ -209,6 +196,45 @@
   </div>
 
   <script>
+    // CHANGE THIS NUMBER whenever you upload more stan#.jpg photos:
+    const totalPhotos = 4;
+
+    const grid = document.getElementById('gallery-grid');
+    for (let i = 1; i <= totalPhotos; i++) {
+      const fileName = `stan${i}.jpg`;
+      grid.innerHTML += `
+        <div class="gallery-item" onclick="openLightbox('${fileName}')">
+          <img src="${fileName}" alt="Stan photo ${i}">
+        </div>
+      `;
+    }
+
+    function openLightbox(imageSrc) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = imageSrc;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function forceClose() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox') {
+        forceClose();
+      }
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        forceClose();
+      }
+    });
+  </script>
+
     function openLightbox(imageSrc) {
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
